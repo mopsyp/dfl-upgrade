@@ -1,0 +1,65 @@
+DeepFaceLive - aktualizacja (dfl_upgrade)
+=========================================
+
+INSTALATOR (najprosciej)
+  setup\DFL_Setup.bat  - robi wszystko sam:
+     * brak Pythona 3.10-3.12 -> instaluje Python 3.11.9 z python.org (bez admina),
+     * brak DeepFaceLive      -> pobiera go z GitHuba (sprawdzona wersja fc7b787),
+     * brak dfl_upgrade       -> pobiera najnowsze wydanie z github.com/mopsyp/dfl-upgrade,
+     * jest dfl_upgrade       -> aktualizuje do najnowszego wydania,
+     * wykrywa karte (NVIDIA -> CUDA, inne -> DirectML), instaluje poprawki,
+       biblioteki i modele, tworzy skrot "DeepFaceLive (upgrade)" na pulpicie.
+  Na innym komputerze wystarcza dwa pliki: DFL_Setup.bat i DFL_Setup.ps1 (z wydania na GitHubie).
+
+AKTUALIZACJA
+  update.bat    - pobiera najnowsze wydanie z GitHuba i instaluje je. Jesli instalacja
+                  nowej wersji sie nie uda, sam wraca do poprzedniej.
+  rollback.bat  - recznie wraca do poprzedniej wersji (trzymana w dfl_upgrade\_prev).
+
+INSTALACJA RECZNA
+  NVIDIA:        install_NVIDIA.bat
+  AMD / Intel:   install_AMD.bat      (DirectML / DirectX 12, nieprzetestowane na karcie AMD)
+  Uruchamianie:  DeepFaceLive_upgrade.bat  (w glownym folderze DeepFaceLive) albo skrot na pulpicie
+
+  Wymaga Pythona 3.10-3.12 (masz 3.11). Instalacja NVIDIA pobiera ok. 3 GB bibliotek CUDA
+  do folderu dfl_upgrade\venv (bez instalowania CUDA w systemie) oraz ~416 MB modeli
+  enhancera z github.com/facefusion/facefusion-assets (sprawdzane suma SHA-256).
+  Bez modeli enhancera: py -3 dfl_upgrade.py install --backend nvidia --no-models
+
+COFNIECIE
+  uninstall.bat  - przywraca oryginalne pliki DeepFaceLive (kopie w dfl_upgrade\_backup),
+                   usuwa venv, launcher, skrot na pulpicie, pobrane modele i model FP16.
+                   (Sam DeepFaceLive i Python zostaja - jesli instalator je pobral, a chcesz
+                   je usunac, skasuj folder DeepFaceLive / odinstaluj Pythona w Ustawieniach.)
+                   Folder userdata zostaje. Najpierw zamknij DeepFaceLive - jesli dziala,
+                   uninstall nic nie zmieni i poprosi o zamkniecie.
+  status.bat     - pokazuje, co jest zainstalowane i czy GPU jest widoczne.
+  Jesli po instalacji sam zmienisz ktorys z podmienionych plikow, uninstall zachowa
+  Twoja wersje jako <plik>.modified-<data> zanim przywroci oryginal.
+
+FACE SWAP (INSIGHT) - SWAP Z JEDNEGO ZDJECIA
+  - poprawna normalizacja dla ArcFace (RGB, [-1..1]) i inswappera (RGB) - wczesniej BGR,
+  - wyrownanie twarzy wzorcem InsightFace z 5 punktow (zrodlo i cel), niezalezne od
+    "Face coverage" w Face Aligner; suwaki C/X/Y usuniete z panelu,
+  - miekka maska zamiast bialego kwadratu (brak widocznych krawedzi),
+  - inswapper w FP16 na NVIDIA (~1.4x szybciej). Wylaczenie: zmienna srodowiskowa
+    DFL_INSWAPPER_FP32=1.
+  - ENHANCER (nowe pola w panelu):
+      Enhancer   GPEN-BFR 256 - ostry, szybki, do pracy na zywo (domyslny)
+                 GFPGAN 1.4   - gladszy, "upiekszony", ~3x wolniejszy, slabsza tozsamosc
+      Enhancer % sila efektu (domyslnie 80). 0 = enhancer wylaczony.
+    Pelny efekt enhancera widac dopiero przy wiekszej rozdzielczosci w Face Aligner
+    (Resolution 384-512 zamiast 224). Wieksza rozdzielczosc = nizsze FPS.
+
+POPRAWKI ZGODNOSCI (Python 3.11 / nowe biblioteki)
+  collections.Iterable, np.int / np.float, liczby float w wywolaniach Qt (suwaki, podglad
+  obrazu, pasek postepu), kolejnosc ladowania onnxruntime przed PyQt6, literowka
+  CUDA_CACHE_MAXSIZE, cuDNN przypiety do 9.8 (9.29 nie dziala z onnxruntime 1.22).
+
+WYNIKI TESTOW (RTX 3050 8 GB)
+  podobienstwo do osoby ze zdjecia (ArcFace, 30 par z doc\celebs, wyzej = lepiej):
+      oryginal 0.78  ->  nowy swap 0.91  ->  + GPEN 0.88  /  + GFPGAN 0.81
+  czas na klatke (sam swap + enhancer, aligner 512):
+      swap 43 ms,  swap+GPEN 99 ms (~10 FPS),  swap+GFPGAN 172 ms (~6 FPS)
+  porownania: porownanie_przed_po.jpg  (zrodlo | cel | stara | nowa)
+              porownanie_enhancer.jpg  (swap | GPEN | GFPGAN, aligner 224 i 512)

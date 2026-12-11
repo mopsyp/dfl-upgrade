@@ -1,0 +1,8 @@
+venv/
+_backup/
+_prev/
+_test/
+_installed.json
+__pycache__/
+*.part
+*.jpg
