@@ -1,5 +1,35 @@
 # dfl-upgrade
 
+## DFLive – new app in Rust (recommended)
+
+Live face swap from a single photo, written from scratch in Rust, in one installer file.
+
+**[Download DFLive-Setup.exe (1.0.0)](https://github.com/mopsyp/dfl-upgrade/releases/download/app-v1.0.0/DFLive-Setup.exe)**
+
+- Run it and click **Zainstaluj** (Install). It installs for your account, no admin rights,
+  into `%LOCALAPPDATA%\DFLive`, with Start menu and desktop shortcuts.
+  Uninstall it from Windows Settings > Apps.
+- Works on NVIDIA, AMD and Intel graphics cards (DirectX 12 / DirectML).
+  The ONNX Runtime and DirectML libraries are built into the exe.
+- On first start it downloads the face models (~640 MB, checked with SHA-256).
+- It updates itself from this repository. When a new version is ready, a green bar
+  appears at the top of the window with a **Restart now** button.
+- Drag a photo onto the window, type a name and press Enter. The face is added to your library.
+- Output goes to a clean window for OBS window capture, or to a virtual camera that
+  Discord, Zoom and Teams can use. The virtual camera needs OBS Studio installed (its
+  driver is used), but OBS does not have to run.
+- Silent install for scripts: `DFLive-Setup.exe --install`.
+  Silent uninstall: `DFLive.exe --uninstall --silent [--keep-faces]`.
+
+Building from source: see [app/README.md](app/README.md).
+
+The swap model (inswapper) and the face models come from InsightFace and are for
+non-commercial use only.
+
+---
+
+## Python patch package for the original DeepFaceLive
+
 Upgrade for [DeepFaceLive](https://github.com/iperov/DeepFaceLive) (archived since 2024), focused on
 **Face swap (Insight)**, which swaps a face from a single photo, and on current NVIDIA and AMD GPUs.
 Everything can be undone with one click.

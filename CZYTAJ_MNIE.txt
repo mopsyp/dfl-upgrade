@@ -1,3 +1,17 @@
+NOWOŚĆ: DFLive - nowa aplikacja w Ruście (zalecana)
+  Jeden plik: DFLive-Setup.exe (https://github.com/mopsyp/dfl-upgrade/releases).
+  * uruchom i kliknij "Zainstaluj" (bez admina, do %LOCALAPPDATA%\DFLive, skróty w menu Start
+    i na pulpicie); odinstalowanie: Ustawienia > Aplikacje > DFLive.
+  * działa na kartach NVIDIA, AMD i Intel (DirectX 12), biblioteki są w środku exe,
+  * przy pierwszym uruchomieniu pobiera modele (~640 MB),
+  * sama się aktualizuje z GitHuba - gdy jest nowa wersja, u góry pojawia się zielony pasek
+    z przyciskiem "Uruchom ponownie teraz",
+  * zdjęcie twarzy przeciągasz na okno -> wpisujesz nazwę -> Enter -> twarz jest w bibliotece,
+  * wyjście: okno dla OBS albo wirtualna kamera (Discord/Zoom/Teams; wymaga zainstalowanego
+    OBS Studio - korzysta z jego sterownika, samego OBS nie trzeba uruchamiać).
+
+Poniżej: stary pakiet poprawek do oryginalnego DeepFaceLive (Python).
+
 DeepFaceLive - aktualizacja (dfl_upgrade)
 =========================================
 
